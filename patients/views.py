@@ -27,3 +27,7 @@ def rechercher_patient(request):
             id_patient__icontains=query
         )
     return render(request, 'patients/rechercher_patient.html', {'patients': patients, 'query': query})
+
+def detail_patient(request, id_patient):
+    patient = Patients.objects.get(id_patient=id_patient)
+    return render(request, 'patients/detail_patient.html', {'patient': patient})

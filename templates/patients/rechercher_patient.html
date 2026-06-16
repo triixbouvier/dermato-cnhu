@@ -30,7 +30,7 @@
                 <td style="padding: 10px;">{{ patient.prenom }} {{ patient.nom }}</td>
                 <td style="padding: 10px;">{{ patient.telephone }}</td>
                 <td style="padding: 10px;">
-                    <a href="#" class="btn btn-bleu" style="padding: 5px 10px; font-size: 12px;">Voir</a>
+                    <a href="{% url 'detail_patient' patient.id_patient %}" class="btn btn-bleu" style="padding: 5px 10px; font-size: 12px;">Voir</a>
                 </td>
             </tr>
             {% endfor %}

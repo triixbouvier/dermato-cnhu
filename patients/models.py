@@ -19,6 +19,15 @@ class Patients(models.Model):
     date_naissance = models.DateField()
     adresse = models.CharField(max_length=255)
     telephone = models.CharField(max_length=20)
+    poids = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    taille = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    tension = models.CharField(max_length=20, blank=True)
+    GROUPE_SANGUIN = [
+        ('A+', 'A+'), ('A-', 'A-'), ('B+', 'B+'), ('B-', 'B-'),
+        ('AB+', 'AB+'), ('AB-', 'AB-'), ('O+', 'O+'), ('O-', 'O-'),
+        ('INC', 'Inconnu'),
+    ]
+    groupe_sanguin = models.CharField(max_length=5, choices=GROUPE_SANGUIN, default='INC', blank=True)
 
     def save(self, *args, **kwargs):
         if not self.id_patient:

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card">
+    <h2 style="color: var(--bleu); margin-bottom: 5px;">{{ patient.prenom }} {{ patient.nom }}</h2>
+    <p style="color: var(--texte-clair); margin-bottom: 20px;">{{ patient.id_patient }}</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <p><strong>Date de naissance :</strong> {{ patient.date_naissance }}</p>
+            <p><strong>Téléphone :</strong> {{ patient.telephone }}</p>
+            <p><strong>Adresse :</strong> {{ patient.adresse }}</p>
+        </div>
+        <div>
+            <p><strong>Poids :</strong> {{ patient.poids|default:"Non renseigné" }} kg</p>
+            <p><strong>Taille :</strong> {{ patient.taille|default:"Non renseigné" }} cm</p>
+            <p><strong>Tension :</strong> {{ patient.tension|default:"Non renseignée" }}</p>
+            <p><strong>Groupe sanguin :</strong> {{ patient.get_groupe_sanguin_display }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: var(--bleu); margin-bottom: 15px;">Consultations</h3>
+    {% if patient.consultations.all %}
+        {% for consultation in patient.consultations.all %}
+        <p>{{ consultation.date_consultation }} — {{ consultation.motif }}</p>
+        {% endfor %}
+    {% else %}
+        <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>
+    {% endif %}
+</div>
+
+<a href="{% url 'rechercher_patient' %}" class="btn btn-bleu">Retour</a>
+{% endblock %}
