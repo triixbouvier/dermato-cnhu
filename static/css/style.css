@@ -109,3 +109,17 @@ label {
     font-weight: 500;
     color: var(--texte-clair);
 }
+
+/* ===== MESSAGES ===== */
+.messages {
+    padding: 10px 30px;
+}
+
+.message-success {
+    background-color: #e8f5e9;
+    color: var(--vert);
+    padding: 12px 20px;
+    border-radius: 6px;
+    border-left: 4px solid var(--vert);
+    font-size: 14px;
+}

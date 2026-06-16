@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: var(--bleu); margin-bottom: 20px;">Nouveau Patient</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-bleu">Enregistrer</button>
+        <a href="{% url 'accueil' %}" class="btn" style="margin-left: 10px; background: var(--gris);">Annuler</a>
+    </form>
+</div>
+{% endblock %}
