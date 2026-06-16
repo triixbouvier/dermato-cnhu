@@ -1,13 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Accueil</title>
-</head>
-<body>
-    <h2>Bienvenue Agent d'accueil</h2>
-    <p>Que voulez-vous faire ?</p>
-    <a href="#">Créer un patient</a><br>
-    <a href="#">Rechercher un patient</a>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card">
+    <h2 style="color: var(--bleu); margin-bottom: 20px;">Espace Agent d'accueil</h2>
+    <a href="#" class="btn btn-bleu">Créer un patient</a>
+    <a href="#" class="btn btn-vert" style="margin-left: 10px;">Rechercher un patient</a>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+/* ===== VARIABLES ===== */
+:root {
+    --bleu: #1a73e8;
+    --bleu-fonce: #0d47a1;
+    --vert: #2e7d32;
+    --blanc: #ffffff;
+    --gris-clair: #f5f5f5;
+    --gris: #e0e0e0;
+    --texte: #212121;
+    --texte-clair: #757575;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--gris-clair);
+    color: var(--texte);
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background-color: var(--bleu);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--blanc);
+}
+
+nav h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+nav a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* ===== CONTENEUR ===== */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ===== CARTE ===== */
+.card {
+    background: var(--blanc);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* ===== BOUTONS ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.btn-bleu {
+    background-color: var(--bleu);
+    color: var(--blanc);
+}
+
+.btn-vert {
+    background-color: var(--vert);
+    color: var(--blanc);
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* ===== FORMULAIRE ===== */
+form p {
+    margin-bottom: 15px;
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gris);
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+form input:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--bleu);
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texte-clair);
+}

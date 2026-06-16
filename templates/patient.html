@@ -1,13 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Espace Patient</title>
-</head>
-<body>
-    <h2>Bienvenue</h2>
-    <p>Votre dossier médical</p>
-    <a href="#">Mes consultations</a><br>
-    <a href="#">Mes ordonnances</a>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card">
+    <h2 style="color: var(--bleu); margin-bottom: 20px;">Mon Dossier Médical</h2>
+    <a href="#" class="btn btn-bleu">Mes consultations</a>
+    <a href="#" class="btn btn-vert" style="margin-left: 10px;">Mes ordonnances</a>
+</div>
+{% endblock %}

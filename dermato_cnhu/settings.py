@@ -119,3 +119,5 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 AUTH_USER_MODEL = 'comptes.Utilisateur'
+
+STATICFILES_DIRS = [BASE_DIR / 'static']

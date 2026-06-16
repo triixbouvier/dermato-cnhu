@@ -1,12 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Dermato CNHU</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <h1>Bienvenue sur Dermato CNHU</h1>
-    {% block contenu %}
-    {% endblock %}
+    <nav>
+        <h1>🏥 Dermato CNHU</h1>
+        <a href="#">Déconnexion</a>
+    </nav>
+
+    <div class="container">
+        {% block contenu %}
+        {% endblock %}
+    </div>
 </body>
 </html>

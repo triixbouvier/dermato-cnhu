@@ -1,15 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Connexion</title>
-</head>
-<body>
-    <h2>Connexion</h2>
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 400px; margin: 60px auto;">
+    <h2 style="margin-bottom: 20px; color: var(--bleu);">Connexion</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Se connecter</button>
+        <button type="submit" class="btn btn-bleu">Se connecter</button>
     </form>
-</body>
-</html>
+</div>
+{% endblock %}
