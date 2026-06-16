@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card">
+    <h2 style="color: var(--bleu); margin-bottom: 20px;">Rechercher un patient</h2>
+    <form method="get">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Nom, prénom ou ID patient..." style="flex: 1;">
+            <button type="submit" class="btn btn-bleu">Rechercher</button>
+        </div>
+    </form>
+</div>
+
+{% if query %}
+<div class="card">
+    {% if patients %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: var(--gris-clair);">
+                <th style="padding: 10px; text-align: left;">ID</th>
+                <th style="padding: 10px; text-align: left;">Nom complet</th>
+                <th style="padding: 10px; text-align: left;">Téléphone</th>
+                <th style="padding: 10px; text-align: left;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr style="border-bottom: 1px solid var(--gris);">
+                <td style="padding: 10px;">{{ patient.id_patient }}</td>
+                <td style="padding: 10px;">{{ patient.prenom }} {{ patient.nom }}</td>
+                <td style="padding: 10px;">{{ patient.telephone }}</td>
+                <td style="padding: 10px;">
+                    <a href="#" class="btn btn-bleu" style="padding: 5px 10px; font-size: 12px;">Voir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: var(--texte-clair);">Aucun patient trouvé pour "{{ query }}".</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

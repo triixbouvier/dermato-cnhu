@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .forms import PatientForm
+from .models import Patients
+
 
 def creer_patient(request):
     if request.method == 'POST':
@@ -12,3 +14,16 @@ def creer_patient(request):
     else:
         form = PatientForm()
     return render(request, 'patients/creer_patient.html', {'form': form})
+
+def rechercher_patient(request):
+    patients = []
+    query = request.GET.get('q', '')
+    if query:
+        patients = Patients.objects.filter(
+            nom__icontains=query
+        ) | Patients.objects.filter(
+            prenom__icontains=query
+        ) | Patients.objects.filter(
+            id_patient__icontains=query
+        )
+    return render(request, 'patients/rechercher_patient.html', {'patients': patients, 'query': query})
