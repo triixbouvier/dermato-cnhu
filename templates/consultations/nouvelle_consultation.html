@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <h2 style="color: var(--bleu); margin-bottom: 5px;">Nouvelle consultation</h2>
+    <p style="color: var(--texte-clair); margin-bottom: 20px;">Patient : {{ patient.prenom }} {{ patient.nom }} — {{ patient.id_patient }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-bleu">Enregistrer</button>
+        <a href="{% url 'detail_patient' patient.id_patient %}" class="btn" style="margin-left: 10px; background: var(--gris);">Annuler</a>
+    </form>
+</div>
+{% endblock %}

@@ -29,6 +29,7 @@
     {% else %}
         <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>
     {% endif %}
+    <a href="{% url 'nouvelle_consultation' patient.id_patient %}" class="btn btn-vert" style="margin-top: 10px;">Nouvelle consultation</a>
 </div>
 
 <a href="{% url 'rechercher_patient' %}" class="btn btn-bleu">Retour</a>

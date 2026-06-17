@@ -9,4 +9,5 @@ urlpatterns = [
     path('medecin/', comptes_views.medecin, name='medecin'),
     path('patient/', comptes_views.patient, name='patient'),
     path('patients/', include('patients.urls')),
+    path('consultations/', include('consultations.urls')),
 ]
