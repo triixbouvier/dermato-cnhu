@@ -1,16 +1,7 @@
 from django.db import models
 
-def generer_id_patient():
-    from patients.models import Patients
-    dernier = Patients.objects.order_by('-id').first()
-    if dernier:
-        numero = dernier.id + 1
-    else:
-        numero = 1
-    return f"DERM-{numero:04d}"
-
 class Patients(models.Model):
-    id_patient = models.CharField(max_length=20, unique=True, editable=False)
+    id_patient = models.CharField(max_length=20, unique=True)
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
     date_naissance = models.DateField()
@@ -25,11 +16,6 @@ class Patients(models.Model):
         ('INC', 'Inconnu'),
     ]
     groupe_sanguin = models.CharField(max_length=5, choices=GROUPE_SANGUIN, default='INC', blank=True)
-
-    def save(self, *args, **kwargs):
-        if not self.id_patient:
-            self.id_patient = generer_id_patient()
-        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.prenom} {self.nom}"

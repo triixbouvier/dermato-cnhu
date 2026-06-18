@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from patients.models import Patients
-from .forms import ConsultationForm
+from .models import Consultation
+from .forms import ConsultationForm, OrdonnanceForm
 
 def nouvelle_consultation(request, id_patient):
     patient = get_object_or_404(Patients, id_patient=id_patient)
@@ -12,7 +13,22 @@ def nouvelle_consultation(request, id_patient):
             consultation.patient = patient
             consultation.save()
             messages.success(request, "Consultation enregistrée avec succès !")
-            return redirect('detail_patient', id_patient=id_patient)
+            return redirect('ajouter_ordonnance', consultation_id=consultation.id)
     else:
         form = ConsultationForm()
     return render(request, 'consultations/nouvelle_consultation.html', {'form': form, 'patient': patient})
+
+
+def ajouter_ordonnance(request, consultation_id):
+    consultation = get_object_or_404(Consultation, id=consultation_id)
+    if request.method == 'POST':
+        form = OrdonnanceForm(request.POST)
+        if form.is_valid():
+            ordonnance = form.save(commit=False)
+            ordonnance.consultation = consultation
+            ordonnance.save()
+            messages.success(request, "Ordonnance enregistrée avec succès !")
+            return redirect('detail_patient', id_patient=consultation.patient.id_patient)
+    else:
+        form = OrdonnanceForm()
+    return render(request, 'consultations/ajouter_ordonnance.html', {'form': form, 'consultation': consultation})
