@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+
 
 def connexion(request):
     if request.method == 'POST':
@@ -18,7 +21,6 @@ def connexion(request):
         form = AuthenticationForm()
     return render(request, 'connexion.html', {'form': form})
 
-from django.contrib.auth.decorators import login_required
 
 @login_required
 def accueil(request):
@@ -31,3 +33,8 @@ def medecin(request):
 @login_required
 def patient(request):
     return render(request, 'patient.html')
+
+
+def deconnexion(request):
+    logout(request)
+    return redirect('connexion')

@@ -5,5 +5,5 @@ from .models import Utilisateur
 @admin.register(Utilisateur)
 class UtilisateurAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (
-        ('Rôle', {'fields': ('role',)}),
+        ('Rôle', {'fields': ('role', 'patient')}),
     )

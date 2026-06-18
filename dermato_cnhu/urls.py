@@ -12,4 +12,5 @@ urlpatterns = [
     path('patient/', comptes_views.patient, name='patient'),
     path('patients/', include('patients.urls')),
     path('consultations/', include('consultations.urls')),
+    path('deconnexion/', comptes_views.deconnexion, name='deconnexion'),
 ]
