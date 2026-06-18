@@ -10,9 +10,13 @@ from .forms import ConsultationForm, OrdonnanceForm
 @role_requis('MEDECIN')
 def nouvelle_consultation(request, id_patient):
     patient = get_object_or_404(Patients, id_patient=id_patient)
+    a_deja_consulte = patient.consultations.exists()
+
     if request.method == 'POST':
         form = ConsultationForm(request.POST)
         antecedents_form = AntecedentsForm(request.POST, instance=patient)
+        if not a_deja_consulte:
+            form.fields.pop('evolution_suivi', None)
         if form.is_valid() and antecedents_form.is_valid():
             consultation = form.save(commit=False)
             consultation.patient = patient
@@ -23,6 +27,9 @@ def nouvelle_consultation(request, id_patient):
     else:
         form = ConsultationForm()
         antecedents_form = AntecedentsForm(instance=patient)
+        if not a_deja_consulte:
+            form.fields.pop('evolution_suivi', None)
+
     return render(request, 'consultations/nouvelle_consultation.html', {
         'form': form, 'antecedents_form': antecedents_form, 'patient': patient
     })
