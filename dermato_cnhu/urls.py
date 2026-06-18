@@ -1,8 +1,10 @@
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 from comptes import views as comptes_views
 
 urlpatterns = [
+    path('', RedirectView.as_view(url='connexion/')),
     path('admin/', admin.site.urls),
     path('connexion/', comptes_views.connexion, name='connexion'),
     path('accueil/', comptes_views.accueil, name='accueil'),
