@@ -2,9 +2,9 @@
 
 {% block contenu %}
 <div class="card" style="max-width: 700px; margin: 0 auto;">
-    <h2 style="color: var(--bleu); margin-bottom: 5px;">Détail de la consultation</h2>
-    <p style="color: var(--texte-clair); margin-bottom: 20px;">
-        Patient : {{ consultation.patient.prenom }} {{ consultation.patient.nom }} — {{ consultation.date_consultation|date:"d/m/Y H:i" }}
+    <h2 style="margin-bottom: 6px;">Détail de la consultation</h2>
+    <p class="meta" style="margin-bottom: 20px;">
+        {{ consultation.patient.prenom }} {{ consultation.patient.nom }} — {{ consultation.date_consultation|date:"d/m/Y H:i" }}
     </p>
 
     <p><strong>Médecin principal :</strong> {{ consultation.medecin_principal }}</p>
@@ -12,10 +12,19 @@
     <p><strong>Autres médecins présents :</strong> {{ consultation.autres_medecins }}</p>
     {% endif %}
 
-    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--gris);">
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
 
     <p><strong>Motif :</strong></p>
     <p style="margin-bottom: 15px;">{{ consultation.motif }}</p>
+
+    <p><strong>Histoire de la maladie :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation.histoire_maladie|default:"Non renseignée" }}</p>
+
+    <p><strong>Examen physique :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation.examen_physique|default:"Non renseigné" }}</p>
+
+    <p><strong>Examens paracliniques :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation.examens_paracliniques|default:"Non renseignés" }}</p>
 
     <p><strong>Diagnostic :</strong></p>
     <p style="margin-bottom: 15px;">{{ consultation.diagnostic|default:"Non renseigné" }}</p>
@@ -23,9 +32,17 @@
     <p><strong>Traitement :</strong></p>
     <p style="margin-bottom: 15px;">{{ consultation.traitement|default:"Non renseigné" }}</p>
 
-    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--gris);">
+    <p><strong>Évolution / Suivi :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation.evolution_suivi|default:"Non renseigné" }}</p>
 
-    <h3 style="color: var(--bleu); margin-bottom: 10px;">Ordonnance</h3>
+    {% if consultation.autres %}
+    <p><strong>Autres observations :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation.autres }}</p>
+    {% endif %}
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
+
+    <h3>Ordonnance</h3>
     {% if consultation.ordonnance %}
         <p>{{ consultation.ordonnance.contenu }}</p>
     {% else %}

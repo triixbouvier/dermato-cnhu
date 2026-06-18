@@ -8,3 +8,14 @@ class PatientForm(forms.ModelForm):
         widgets = {
             'date_naissance': forms.DateInput(attrs={'type': 'date'}),
         }
+
+
+class AntecedentsForm(forms.ModelForm):
+    class Meta:
+        model = Patients
+        fields = ['antecedents_medicaux', 'antecedents_chirurgicaux', 'antecedents_gynecologiques']
+        widgets = {
+            'antecedents_medicaux': forms.Textarea(attrs={'rows': 2}),
+            'antecedents_chirurgicaux': forms.Textarea(attrs={'rows': 2}),
+            'antecedents_gynecologiques': forms.Textarea(attrs={'rows': 2}),
+        }
