@@ -32,3 +32,7 @@ def ajouter_ordonnance(request, consultation_id):
     else:
         form = OrdonnanceForm()
     return render(request, 'consultations/ajouter_ordonnance.html', {'form': form, 'consultation': consultation})
+
+def detail_consultation(request, consultation_id):
+    consultation = get_object_or_404(Consultation, id=consultation_id)
+    return render(request, 'consultations/detail_consultation.html', {'consultation': consultation})

@@ -24,7 +24,11 @@
     <h3 style="color: var(--bleu); margin-bottom: 15px;">Consultations</h3>
     {% if patient.consultations.all %}
         {% for consultation in patient.consultations.all %}
-        <p>{{ consultation.date_consultation }} — {{ consultation.motif }}</p>
+        <p>
+            <a href="{% url 'detail_consultation' consultation.id %}" style="color: var(--bleu); text-decoration: none;">
+                {{ consultation.date_consultation|date:"d/m/Y H:i" }} — {{ consultation.motif|truncatechars:50 }}
+            </a>
+        </p>
         {% endfor %}
     {% else %}
         <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>
