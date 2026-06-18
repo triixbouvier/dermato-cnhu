@@ -1,9 +1,40 @@
 {% extends 'base.html' %}
 
 {% block contenu %}
+{% if dossier %}
 <div class="card">
-    <h2 style="color: var(--bleu); margin-bottom: 20px;">Mon Dossier Médical</h2>
-    <a href="#" class="btn btn-bleu">Mes consultations</a>
-    <a href="#" class="btn btn-vert" style="margin-left: 10px;">Mes ordonnances</a>
+    <h2 style="color: var(--bleu); margin-bottom: 5px;">{{ dossier.prenom }} {{ dossier.nom }}</h2>
+    <p style="color: var(--texte-clair); margin-bottom: 20px;">{{ dossier.id_patient }}</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <p><strong>Date de naissance :</strong> {{ dossier.date_naissance }}</p>
+            <p><strong>Téléphone :</strong> {{ dossier.telephone }}</p>
+        </div>
+        <div>
+            <p><strong>Poids :</strong> {{ dossier.poids|default:"Non renseigné" }} kg</p>
+            <p><strong>Taille :</strong> {{ dossier.taille|default:"Non renseigné" }} cm</p>
+            <p><strong>Groupe sanguin :</strong> {{ dossier.get_groupe_sanguin_display }}</p>
+        </div>
+    </div>
 </div>
+
+<div class="card">
+    <h3 style="color: var(--bleu); margin-bottom: 15px;">Mes consultations</h3>
+    {% if dossier.consultations.all %}
+        {% for consultation in dossier.consultations.all %}
+        <p>{{ consultation.date_consultation|date:"d/m/Y H:i" }} — Diagnostic : {{ consultation.diagnostic|default:"En attente" }}</p>
+        {% if consultation.ordonnance %}
+        <p style="margin-left: 20px; color: var(--texte-clair);">📋 Ordonnance : {{ consultation.ordonnance.contenu|truncatechars:80 }}</p>
+        {% endif %}
+        {% endfor %}
+    {% else %}
+        <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>
+    {% endif %}
+</div>
+{% else %}
+<div class="card">
+    <p>Votre compte n'est pas encore lié à un dossier patient. Contactez l'accueil.</p>
+</div>
+{% endif %}
 {% endblock %}

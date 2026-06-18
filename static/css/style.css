@@ -1,13 +1,21 @@
+/* ===== POLICES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 /* ===== VARIABLES ===== */
 :root {
-    --bleu: #1a73e8;
-    --bleu-fonce: #0d47a1;
-    --vert: #2e7d32;
-    --blanc: #ffffff;
-    --gris-clair: #f5f5f5;
-    --gris: #e0e0e0;
-    --texte: #212121;
-    --texte-clair: #757575;
+    --vert-sapin: #0B3D2E;
+    --vert-sapin-clair: #14543F;
+    --terracotta: #C17A4F;
+    --terracotta-clair: #E0A878;
+    --fond: #F7F5F0;
+    --blanc: #FFFFFF;
+    --bordure: #E8E4DC;
+    --texte: #1A1A1A;
+    --texte-clair: #6B6459;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
 /* ===== RESET ===== */
@@ -15,111 +23,224 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    background-color: var(--gris-clair);
+    background-color: var(--fond);
     color: var(--texte);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 /* ===== NAVBAR ===== */
 nav {
-    background-color: var(--bleu);
-    padding: 15px 30px;
+    background-color: var(--vert-sapin);
+    padding: 18px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--blanc);
+    border-bottom: 3px solid var(--terracotta);
 }
 
 nav h1 {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 600;
+    color: var(--blanc);
+    letter-spacing: 0;
+}
+
+nav span {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-family: var(--font-body);
 }
 
 nav a {
     color: var(--blanc);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    transition: background 0.15s ease;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.1);
 }
 
 /* ===== CONTENEUR ===== */
 .container {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 1000px;
+    margin: 48px auto;
+    padding: 0 24px;
 }
 
 /* ===== CARTE ===== */
 .card {
     background: var(--blanc);
-    border-radius: 10px;
-    padding: 30px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 1px 2px rgba(11, 61, 46, 0.04);
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    font-size: 24px;
+    color: var(--vert-sapin);
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-size: 18px;
+    color: var(--vert-sapin);
+    margin-bottom: 16px;
+}
+
+/* ===== ID / BADGE STYLE DOSSIER ===== */
+.badge-id {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--terracotta);
+    background: #FBF1E9;
+    border: 1px solid var(--terracotta-clair);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+}
+
+.meta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--texte-clair);
 }
 
 /* ===== BOUTONS ===== */
 .btn {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 11px 22px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
+    font-family: var(--font-body);
+    transition: transform 0.1s ease, opacity 0.15s ease;
 }
 
 .btn-bleu {
-    background-color: var(--bleu);
+    background-color: var(--vert-sapin);
     color: var(--blanc);
 }
 
 .btn-vert {
-    background-color: var(--vert);
+    background-color: var(--terracotta);
     color: var(--blanc);
 }
 
 .btn:hover {
-    opacity: 0.9;
+    opacity: 0.88;
+}
+
+.btn:active {
+    transform: scale(0.98);
 }
 
 /* ===== FORMULAIRE ===== */
 form p {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 form input, form textarea, form select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--gris);
+    padding: 11px 12px;
+    border: 1px solid var(--bordure);
     border-radius: 6px;
     font-size: 14px;
-    margin-top: 5px;
+    font-family: var(--font-body);
+    margin-top: 6px;
+    background: var(--fond);
+    color: var(--texte);
 }
 
-form input:focus, form textarea:focus {
+form input:focus, form textarea:focus, form select:focus {
     outline: none;
-    border-color: var(--bleu);
+    border-color: var(--vert-sapin);
+    background: var(--blanc);
 }
 
 label {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 12.5px;
+    font-weight: 600;
     color: var(--texte-clair);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
 }
 
 /* ===== MESSAGES ===== */
 .messages {
-    padding: 10px 30px;
+    padding: 14px 40px 0;
 }
 
 .message-success {
-    background-color: #e8f5e9;
-    color: var(--vert);
-    padding: 12px 20px;
+    background-color: #EEF5EE;
+    color: var(--vert-sapin);
+    padding: 12px 18px;
     border-radius: 6px;
-    border-left: 4px solid var(--vert);
+    border-left: 3px solid var(--vert-sapin);
+    font-size: 13.5px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ===== TABLEAUX ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texte-clair);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--bordure);
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--bordure);
     font-size: 14px;
+}
+
+/* ===== LIENS DE CONSULTATION ===== */
+.consultation-item {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--texte);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.consultation-item:hover {
+    border-color: var(--vert-sapin);
+    background: var(--fond);
 }

@@ -33,8 +33,8 @@ def medecin(request):
 
 @role_requis('PATIENT')
 def patient(request):
-    return render(request, 'patient.html')
-
+    dossier = request.user.patient
+    return render(request, 'patient.html', {'dossier': dossier})
 
 def deconnexion(request):
     logout(request)

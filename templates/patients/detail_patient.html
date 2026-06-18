@@ -2,10 +2,10 @@
 
 {% block contenu %}
 <div class="card">
-    <h2 style="color: var(--bleu); margin-bottom: 5px;">{{ patient.prenom }} {{ patient.nom }}</h2>
-    <p style="color: var(--texte-clair); margin-bottom: 20px;">{{ patient.id_patient }}</p>
+    <h2 style="margin-bottom: 6px;">{{ patient.prenom }} {{ patient.nom }}</h2>
+    <span class="badge-id">{{ patient.id_patient }}</span>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
         <div>
             <p><strong>Date de naissance :</strong> {{ patient.date_naissance }}</p>
             <p><strong>Téléphone :</strong> {{ patient.telephone }}</p>
@@ -21,14 +21,12 @@
 </div>
 
 <div class="card">
-    <h3 style="color: var(--bleu); margin-bottom: 15px;">Consultations</h3>
+    <h3>Consultations</h3>
     {% if patient.consultations.all %}
         {% for consultation in patient.consultations.all %}
-        <p>
-            <a href="{% url 'detail_consultation' consultation.id %}" style="color: var(--bleu); text-decoration: none;">
-                {{ consultation.date_consultation|date:"d/m/Y H:i" }} — {{ consultation.motif|truncatechars:50 }}
-            </a>
-        </p>
+        <a href="{% url 'detail_consultation' consultation.id %}" class="consultation-item">
+            <span class="meta">{{ consultation.date_consultation|date:"d/m/Y H:i" }}</span> — {{ consultation.motif|truncatechars:60 }}
+        </a>
         {% endfor %}
     {% else %}
         <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>

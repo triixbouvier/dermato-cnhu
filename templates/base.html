@@ -10,8 +10,8 @@
     <nav>
         <h1>🏥 Dermato CNHU</h1>
         {% if user.is_authenticated %}
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span>{{ user.get_full_name|default:user.username }} — {{ user.get_role_display }}</span>
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <span>{{ user.get_full_name|default:user.username }} · {{ user.get_role_display }}</span>
             <a href="{% url 'deconnexion' %}">Déconnexion</a>
         </div>
         {% endif %}
