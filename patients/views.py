@@ -1,9 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from comptes.decorators import role_requis
 from .forms import PatientForm
 from .models import Patients
 
 
+@role_requis('ACCUEIL')
 def creer_patient(request):
     if request.method == 'POST':
         form = PatientForm(request.POST)
@@ -15,6 +17,8 @@ def creer_patient(request):
         form = PatientForm()
     return render(request, 'patients/creer_patient.html', {'form': form})
 
+
+@role_requis('ACCUEIL', 'MEDECIN')
 def rechercher_patient(request):
     patients = []
     query = request.GET.get('q', '')
@@ -28,6 +32,8 @@ def rechercher_patient(request):
         )
     return render(request, 'patients/rechercher_patient.html', {'patients': patients, 'query': query})
 
+
+@role_requis('ACCUEIL', 'MEDECIN')
 def detail_patient(request, id_patient):
-    patient = Patients.objects.get(id_patient=id_patient)
+    patient = get_object_or_404(Patients, id_patient=id_patient)
     return render(request, 'patients/detail_patient.html', {'patient': patient})

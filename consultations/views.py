@@ -1,9 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from comptes.decorators import role_requis
 from patients.models import Patients
 from .models import Consultation
 from .forms import ConsultationForm, OrdonnanceForm
 
+
+@role_requis('MEDECIN')
 def nouvelle_consultation(request, id_patient):
     patient = get_object_or_404(Patients, id_patient=id_patient)
     if request.method == 'POST':
@@ -19,6 +22,7 @@ def nouvelle_consultation(request, id_patient):
     return render(request, 'consultations/nouvelle_consultation.html', {'form': form, 'patient': patient})
 
 
+@role_requis('MEDECIN')
 def ajouter_ordonnance(request, consultation_id):
     consultation = get_object_or_404(Consultation, id=consultation_id)
     if request.method == 'POST':
@@ -33,6 +37,8 @@ def ajouter_ordonnance(request, consultation_id):
         form = OrdonnanceForm()
     return render(request, 'consultations/ajouter_ordonnance.html', {'form': form, 'consultation': consultation})
 
+
+@role_requis('MEDECIN')
 def detail_consultation(request, consultation_id):
     consultation = get_object_or_404(Consultation, id=consultation_id)
     return render(request, 'consultations/detail_consultation.html', {'consultation': consultation})

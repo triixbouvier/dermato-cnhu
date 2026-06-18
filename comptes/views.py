@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
+from .decorators import role_requis
 
 
 def connexion(request):
@@ -22,15 +23,15 @@ def connexion(request):
     return render(request, 'connexion.html', {'form': form})
 
 
-@login_required
+@role_requis('ACCUEIL')
 def accueil(request):
     return render(request, 'accueil.html')
 
-@login_required
+@role_requis('MEDECIN')
 def medecin(request):
     return render(request, 'medecin.html')
 
-@login_required
+@role_requis('PATIENT')
 def patient(request):
     return render(request, 'patient.html')
 
