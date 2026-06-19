@@ -3,10 +3,10 @@
 {% block contenu %}
 {% if dossier %}
 <div class="card">
-    <h2 style="color: var(--bleu); margin-bottom: 5px;">{{ dossier.prenom }} {{ dossier.nom }}</h2>
-    <p style="color: var(--texte-clair); margin-bottom: 20px;">{{ dossier.id_patient }}</p>
+    <h2 style="margin-bottom: 6px;">{{ dossier.prenom }} {{ dossier.nom }}</h2>
+    <span class="badge-id">{{ dossier.id_patient }}</span>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px;">
         <div>
             <p><strong>Date de naissance :</strong> {{ dossier.date_naissance }}</p>
             <p><strong>Téléphone :</strong> {{ dossier.telephone }}</p>
@@ -19,8 +19,20 @@
     </div>
 </div>
 
+{% if analyses_en_attente %}
 <div class="card">
-    <h3 style="color: var(--bleu); margin-bottom: 15px;">Mes consultations</h3>
+    <h3>Analyses à envoyer</h3>
+    {% for analyse in analyses_en_attente %}
+    <p style="margin-bottom: 10px;">
+        {{ analyse.description }} — demandée le {{ analyse.date_demande|date:"d/m/Y" }}
+        <a href="{% url 'uploader_resultat_patient' analyse.id %}" class="btn btn-vert" style="margin-left: 10px; padding: 6px 14px; font-size: 13px;">Envoyer résultat</a>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Mes consultations</h3>
     {% if dossier.consultations.all %}
         {% for consultation in dossier.consultations.all %}
         <p>{{ consultation.date_consultation|date:"d/m/Y H:i" }} — Diagnostic : {{ consultation.diagnostic|default:"En attente" }}</p>

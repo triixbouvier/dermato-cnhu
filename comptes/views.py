@@ -34,7 +34,13 @@ def medecin(request):
 @role_requis('PATIENT')
 def patient(request):
     dossier = request.user.patient
-    return render(request, 'patient.html', {'dossier': dossier})
+    analyses_en_attente = []
+    if dossier:
+        from analyses.models import AnalyseLabo
+        analyses_en_attente = AnalyseLabo.objects.filter(
+            consultation__patient=dossier, statut='ATTENTE'
+        )
+    return render(request, 'patient.html', {'dossier': dossier, 'analyses_en_attente': analyses_en_attente})
 
 def deconnexion(request):
     logout(request)
