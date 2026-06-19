@@ -42,6 +42,24 @@
 
     <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
 
+    <h3>Analyses de laboratoire</h3>
+    {% if consultation.analyses.all %}
+        {% for analyse in consultation.analyses.all %}
+        <p>
+            <span class="badge-id">{{ analyse.get_statut_display }}</span>
+            {{ analyse.description }}
+            {% if analyse.fichier_resultat %}
+            — <a href="{{ analyse.fichier_resultat.url }}" target="_blank">Voir résultat</a>
+            {% endif %}
+        </p>
+        {% endfor %}
+    {% else %}
+        <p style="color: var(--texte-clair);">Aucune analyse demandée.</p>
+    {% endif %}
+    <a href="{% url 'demander_analyse' consultation.id %}" class="btn btn-vert" style="margin-top: 10px;">Demander une analyse</a>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
+
     <h3>Ordonnance</h3>
     {% if consultation.ordonnance %}
         <p>{{ consultation.ordonnance.contenu }}</p>

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="margin-bottom: 6px;">Demande d'analyse</h2>
+    <p class="meta" style="margin-bottom: 20px;">
+        {{ consultation.patient.prenom }} {{ consultation.patient.nom }} — {{ consultation.date_consultation|date:"d/m/Y" }}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-bleu">Enregistrer la demande</button>
+        <a href="{% url 'detail_consultation' consultation.id %}" class="btn" style="margin-left: 10px; background: var(--bordure); color: var(--texte);">Annuler</a>
+    </form>
+</div>
+{% endblock %}
