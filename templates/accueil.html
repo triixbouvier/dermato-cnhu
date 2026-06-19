@@ -1,11 +1,26 @@
 {% extends 'base.html' %}
 
 {% block contenu %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="valeur">{{ total_patients }}</div>
+        <div class="label">Patients enregistrés</div>
+    </div>
+    <div class="stat-card ambre">
+        <div class="valeur">{{ analyses_en_attente.count }}</div>
+        <div class="label">Analyses en attente</div>
+    </div>
+    <div class="stat-card corail">
+        <div class="valeur">{{ notifications.count }}</div>
+        <div class="label">Notifications</div>
+    </div>
+</div>
+
 {% if notifications %}
-<div class="card" style="border-left: 4px solid var(--terracotta);">
-    <h3>🔔 Résultats reçus à signaler</h3>
+<div class="notif-card">
+    <h3 style="margin-bottom: 14px;">🔔 Résultats reçus à signaler</h3>
     {% for analyse in notifications %}
-    <p style="margin-bottom: 10px;">
+    <p style="margin-bottom: 12px;">
         Le patient <strong>{{ analyse.consultation.patient.prenom }} {{ analyse.consultation.patient.nom }}</strong>
         a envoyé un résultat pour « {{ analyse.description }} »,
         demandé par <strong>{{ analyse.consultation.medecin_principal }}</strong>.
@@ -18,17 +33,19 @@
 
 <div class="card">
     <h2>Espace Agent d'accueil</h2>
-    <a href="{% url 'creer_patient' %}" class="btn btn-bleu">Créer un patient</a>
-    <a href="{% url 'rechercher_patient' %}" class="btn btn-vert" style="margin-left: 10px;">Rechercher un patient</a>
+    <p style="color: var(--texte-clair); margin-bottom: 18px;">Gérez les dossiers patients et les analyses de laboratoire.</p>
+    <a href="{% url 'creer_patient' %}" class="btn btn-bleu">➕ Créer un patient</a>
+    <a href="{% url 'rechercher_patient' %}" class="btn btn-vert" style="margin-left: 10px;">🔍 Rechercher un patient</a>
 </div>
 
 {% if analyses_en_attente %}
 <div class="card">
     <h3>Analyses en attente de résultat</h3>
     {% for analyse in analyses_en_attente %}
-    <p style="margin-bottom: 10px;">
+    <p style="margin-bottom: 12px;">
+        <span class="badge-statut badge-attente">En attente</span>
         {{ analyse.consultation.patient.prenom }} {{ analyse.consultation.patient.nom }} — {{ analyse.description }}
-        <a href="{% url 'uploader_resultat_accueil' analyse.id %}" class="btn btn-vert" style="margin-left: 10px; padding: 6px 14px; font-size: 13px;">Enregistrer résultat</a>
+        <a href="{% url 'uploader_resultat_accueil' analyse.id %}" class="btn btn-vert" style="margin-left: 10px; padding: 7px 16px; font-size: 13px;">Enregistrer résultat</a>
     </p>
     {% endfor %}
 </div>

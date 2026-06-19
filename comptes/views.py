@@ -26,15 +26,20 @@ def connexion(request):
 @role_requis('ACCUEIL')
 def accueil(request):
     from analyses.models import AnalyseLabo
+    from patients.models import Patients
     analyses_en_attente = AnalyseLabo.objects.filter(statut='ATTENTE')
     notifications = AnalyseLabo.objects.filter(statut='RECU', accueil_notifie=False)
+    total_patients = Patients.objects.count()
     return render(request, 'accueil.html', {
         'analyses_en_attente': analyses_en_attente,
         'notifications': notifications,
+        'total_patients': total_patients,
     })
+
 @role_requis('MEDECIN')
 def medecin(request):
     return render(request, 'medecin.html')
+
 
 @role_requis('PATIENT')
 def patient(request):
