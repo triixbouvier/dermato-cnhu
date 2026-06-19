@@ -47,3 +47,29 @@ def uploader_resultat_patient(request, analyse_id):
     else:
         form = ResultatAnalyseForm(instance=analyse)
     return render(request, 'analyses/uploader_resultat.html', {'form': form, 'analyse': analyse})
+
+@role_requis('ACCUEIL')
+def uploader_resultat_accueil(request, analyse_id):
+    analyse = get_object_or_404(AnalyseLabo, id=analyse_id)
+    if request.method == 'POST':
+        form = ResultatAnalyseForm(request.POST, request.FILES, instance=analyse)
+        if form.is_valid():
+            analyse = form.save(commit=False)
+            analyse.statut = 'RECU'
+            analyse.uploade_par = 'ACCUEIL'
+            analyse.date_upload = timezone.now()
+            analyse.accueil_notifie = True  # déjà traité par l'accueil
+            analyse.save()
+            messages.success(request, "Résultat enregistré avec succès !")
+            return redirect('accueil')
+    else:
+        form = ResultatAnalyseForm(instance=analyse)
+    return render(request, 'analyses/uploader_resultat.html', {'form': form, 'analyse': analyse})
+
+@role_requis('ACCUEIL')
+def marquer_notifie(request, analyse_id):
+    analyse = get_object_or_404(AnalyseLabo, id=analyse_id)
+    analyse.accueil_notifie = True
+    analyse.save()
+    messages.success(request, "Notification traitée.")
+    return redirect('accueil')

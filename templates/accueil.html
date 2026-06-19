@@ -1,9 +1,36 @@
 {% extends 'base.html' %}
 
 {% block contenu %}
+{% if notifications %}
+<div class="card" style="border-left: 4px solid var(--terracotta);">
+    <h3>🔔 Résultats reçus à signaler</h3>
+    {% for analyse in notifications %}
+    <p style="margin-bottom: 10px;">
+        Le patient <strong>{{ analyse.consultation.patient.prenom }} {{ analyse.consultation.patient.nom }}</strong>
+        a envoyé un résultat pour « {{ analyse.description }} »,
+        demandé par <strong>{{ analyse.consultation.medecin_principal }}</strong>.
+        <a href="{{ analyse.fichier_resultat.url }}" target="_blank">Voir le fichier</a>
+        — <a href="{% url 'marquer_notifie' analyse.id %}">Marquer comme signalé</a>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
+
 <div class="card">
-    <h2 style="color: var(--bleu); margin-bottom: 20px;">Espace Agent d'accueil</h2>
+    <h2>Espace Agent d'accueil</h2>
     <a href="{% url 'creer_patient' %}" class="btn btn-bleu">Créer un patient</a>
     <a href="{% url 'rechercher_patient' %}" class="btn btn-vert" style="margin-left: 10px;">Rechercher un patient</a>
 </div>
+
+{% if analyses_en_attente %}
+<div class="card">
+    <h3>Analyses en attente de résultat</h3>
+    {% for analyse in analyses_en_attente %}
+    <p style="margin-bottom: 10px;">
+        {{ analyse.consultation.patient.prenom }} {{ analyse.consultation.patient.nom }} — {{ analyse.description }}
+        <a href="{% url 'uploader_resultat_accueil' analyse.id %}" class="btn btn-vert" style="margin-left: 10px; padding: 6px 14px; font-size: 13px;">Enregistrer résultat</a>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
 {% endblock %}
