@@ -3,31 +3,48 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dermato CNHU</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <nav>
-        <h1>🏥 Dermato CNHU</h1>
+    <div class="app-layout">
         {% if user.is_authenticated %}
-        <div style="display: flex; align-items: center; gap: 16px;">
-            <span>{{ user.get_full_name|default:user.username }} · {{ user.get_role_display }}</span>
-            <a href="{% url 'deconnexion' %}">Déconnexion</a>
-        </div>
+        <aside class="sidebar">
+            <div class="sidebar-logo">🏥 Dermato CNHU</div>
+            <div class="sidebar-user">{{ user.get_full_name|default:user.username }} · {{ user.get_role_display }}</div>
+
+            <nav class="sidebar-nav">
+                {% if user.role == 'ACCUEIL' %}
+                <a href="{% url 'accueil' %}">🏠 Accueil</a>
+                <a href="{% url 'creer_patient' %}">➕ Créer un patient</a>
+                <a href="{% url 'rechercher_patient' %}">🔍 Rechercher</a>
+                {% elif user.role == 'MEDECIN' %}
+                <a href="{% url 'medecin' %}">🏠 Accueil</a>
+                <a href="{% url 'rechercher_patient' %}">🔍 Patients</a>
+                {% elif user.role == 'PATIENT' %}
+                <a href="{% url 'patient' %}">🏠 Mon dossier</a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-deconnexion">
+                <a href="{% url 'deconnexion' %}">↩ Déconnexion</a>
+            </div>
+        </aside>
         {% endif %}
-    </nav>
 
-    {% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-        <div class="message-success">{{ message }}</div>
-        {% endfor %}
-    </div>
-    {% endif %}
+        <main class="main-content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message-success">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
 
-    <div class="container">
-        {% block contenu %}
-        {% endblock %}
+            {% block contenu %}
+            {% endblock %}
+        </main>
     </div>
 </body>
 </html>
