@@ -29,3 +29,12 @@ class OrdonnanceForm(forms.ModelForm):
         widgets = {
             'contenu': forms.Textarea(attrs={'rows': 6}),
         }
+
+
+class RendezVousForm(forms.ModelForm):
+    class Meta:
+        model = Consultation
+        fields = ['prochain_rdv']
+        widgets = {
+            'prochain_rdv': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+        }

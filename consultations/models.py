@@ -16,6 +16,9 @@ class Consultation(models.Model):
     evolution_suivi = models.TextField(blank=True, verbose_name="Évolution / Suivi")
     autres = models.TextField(blank=True, verbose_name="Autres observations")
 
+    prochain_rdv = models.DateTimeField(null=True, blank=True, verbose_name="Prochain rendez-vous")
+
+
     def __str__(self):
         return f"Consultation de {self.patient} le {self.date_consultation}"
 

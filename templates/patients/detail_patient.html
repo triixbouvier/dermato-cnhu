@@ -20,6 +20,21 @@
     </div>
 </div>
 
+{% if patient.antecedents_medicaux or patient.antecedents_chirurgicaux or patient.antecedents_gynecologiques %}
+<div class="card">
+    <h3>Antécédents</h3>
+    {% if patient.antecedents_medicaux %}
+    <p><strong>Médicaux :</strong> {{ patient.antecedents_medicaux }}</p>
+    {% endif %}
+    {% if patient.antecedents_chirurgicaux %}
+    <p><strong>Chirurgicaux :</strong> {{ patient.antecedents_chirurgicaux }}</p>
+    {% endif %}
+    {% if patient.antecedents_gynecologiques %}
+    <p><strong>Gynécologiques :</strong> {{ patient.antecedents_gynecologiques }}</p>
+    {% endif %}
+</div>
+{% endif %}
+
 <div class="card">
     <h3>Consultations</h3>
     {% if patient.consultations.all %}

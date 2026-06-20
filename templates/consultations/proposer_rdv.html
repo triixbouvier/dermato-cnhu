@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="margin-bottom: 6px;">Prochain rendez-vous</h2>
+    <p class="meta" style="margin-bottom: 24px;">{{ consultation.patient.prenom }} {{ consultation.patient.nom }}</p>
+
+    <p style="margin-bottom: 20px;">Souhaitez-vous programmer un rendez-vous de suivi pour ce patient ?</p>
+
+    <form method="post" id="rdv-form">
+        {% csrf_token %}
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <button type="submit" name="choix" value="non" class="btn" style="background: var(--bordure); color: var(--texte);">Non</button>
+            <button type="button" id="btn-oui" class="btn btn-bleu">Oui</button>
+        </div>
+
+        <div id="champ-date" style="display: none; margin-bottom: 20px;">
+            {{ form.as_p }}
+            <button type="submit" name="choix" value="oui" class="btn btn-vert">Enregistrer le rendez-vous</button>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('btn-oui').addEventListener('click', function() {
+    document.getElementById('champ-date').style.display = 'block';
+    this.style.display = 'none';
+});
+</script>
+{% endblock %}
