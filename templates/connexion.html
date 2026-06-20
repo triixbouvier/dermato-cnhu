@@ -1,12 +1,21 @@
-{% extends 'base.html' %}
-
-{% block contenu %}
-<div class="card" style="max-width: 400px; margin: 60px auto;">
-    <h2 style="margin-bottom: 20px; color: var(--bleu);">Connexion</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-bleu">Se connecter</button>
-    </form>
-</div>
-{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — Dermato CNHU</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="card" style="max-width: 400px; width: 100%; margin: 0 20px;">
+        <h2 style="text-align: center; margin-bottom: 4px;">🏥 Dermato CNHU</h2>
+        <p style="text-align: center; color: var(--texte-clair); margin-bottom: 24px; font-size: 13.5px;">Connectez-vous à votre espace</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-bleu" style="width: 100%;">Se connecter</button>
+        </form>
+    </div>
+</body>
+</html>
