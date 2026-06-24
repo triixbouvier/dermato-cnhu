@@ -20,6 +20,14 @@
     </div>
 </div>
 
+{% with dernier_rdv=patient.consultations.first %}
+{% if dernier_rdv.prochain_rdv %}
+<div class="card" style="border-left: 3px solid var(--teal);">
+    <p><strong>📅 Prochain rendez-vous :</strong> {{ dernier_rdv.prochain_rdv|date:"d/m/Y à H:i" }}</p>
+</div>
+{% endif %}
+{% endwith %}
+
 {% if patient.antecedents_medicaux or patient.antecedents_chirurgicaux or patient.antecedents_gynecologiques %}
 <div class="card">
     <h3>Antécédents</h3>

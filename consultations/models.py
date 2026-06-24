@@ -18,10 +18,11 @@ class Consultation(models.Model):
 
     prochain_rdv = models.DateTimeField(null=True, blank=True, verbose_name="Prochain rendez-vous")
 
+    class Meta:
+        ordering = ['-date_consultation']
 
     def __str__(self):
         return f"Consultation de {self.patient} le {self.date_consultation}"
-
 
 class Ordonnance(models.Model):
     consultation = models.OneToOneField(Consultation, on_delete=models.CASCADE, related_name='ordonnance')
