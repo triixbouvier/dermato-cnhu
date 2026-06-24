@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <div class="notif-card" style="border-left-color: var(--marine); background: #EEF0F6; border-color: #D6DAE8;">
+        <strong>Vérifiez les informations avant de confirmer</strong>
+    </div>
+
+    <h2 style="margin-bottom: 6px;">Aperçu de la consultation</h2>
+    <p class="meta" style="margin-bottom: 20px;">{{ patient.prenom }} {{ patient.nom }} — {{ patient.id_patient }}</p>
+
+    <p><strong>Médecin principal :</strong> {{ consultation_data.medecin_principal }}</p>
+    {% if consultation_data.autres_medecins %}
+    <p><strong>Autres médecins présents :</strong> {{ consultation_data.autres_medecins }}</p>
+    {% endif %}
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
+
+    <p><strong>Motif :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.motif }}</p>
+
+    {% if consultation_data.histoire_maladie %}
+    <p><strong>Histoire de la maladie :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.histoire_maladie }}</p>
+    {% endif %}
+
+    {% if consultation_data.examen_physique %}
+    <p><strong>Examen physique :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.examen_physique }}</p>
+    {% endif %}
+
+    {% if consultation_data.examens_paracliniques %}
+    <p><strong>Examens paracliniques :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.examens_paracliniques }}</p>
+    {% endif %}
+
+    {% if consultation_data.diagnostic %}
+    <p><strong>Diagnostic :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.diagnostic }}</p>
+    {% endif %}
+
+    {% if consultation_data.traitement %}
+    <p><strong>Traitement :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.traitement }}</p>
+    {% endif %}
+
+    {% if consultation_data.evolution_suivi %}
+    <p><strong>Évolution / Suivi :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.evolution_suivi }}</p>
+    {% endif %}
+
+    {% if consultation_data.autres %}
+    <p><strong>Autres observations :</strong></p>
+    <p style="margin-bottom: 15px;">{{ consultation_data.autres }}</p>
+    {% endif %}
+
+    {% if antecedents_data.antecedents_medicaux or antecedents_data.antecedents_chirurgicaux or antecedents_data.antecedents_gynecologiques %}
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--bordure);">
+    <h3>Antécédents du patient</h3>
+    {% if antecedents_data.antecedents_medicaux %}
+    <p><strong>Médicaux :</strong> {{ antecedents_data.antecedents_medicaux }}</p>
+    {% endif %}
+    {% if antecedents_data.antecedents_chirurgicaux %}
+    <p><strong>Chirurgicaux :</strong> {{ antecedents_data.antecedents_chirurgicaux }}</p>
+    {% endif %}
+    {% if antecedents_data.antecedents_gynecologiques %}
+    <p><strong>Gynécologiques :</strong> {{ antecedents_data.antecedents_gynecologiques }}</p>
+    {% endif %}
+    {% endif %}
+
+    <form method="post" style="margin-top: 24px;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="modifier" class="btn" style="background: var(--bordure); color: var(--texte);">✏️ Modifier</button>
+        <button type="submit" name="action" value="confirmer" class="btn btn-vert" style="margin-left: 10px;">✓ Confirmer la consultation</button>
+    </form>
+</div>
+{% endblock %}

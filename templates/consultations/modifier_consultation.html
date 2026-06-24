@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block contenu %}
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+    <h2 style="margin-bottom: 6px;">Modifier la consultation</h2>
+    <p class="meta" style="margin-bottom: 20px;">{{ patient.prenom }} {{ patient.nom }} — {{ patient.id_patient }}</p>
+
+    <form method="post" action="{% url 'apercu_consultation' %}">
+        {% csrf_token %}
+
+        <h3 style="font-size: 15px; margin: 20px 0 10px;">Consultation</h3>
+        {{ form.as_p }}
+
+        <h3 style="font-size: 15px; margin: 20px 0 10px;">Antécédents du patient</h3>
+        {{ antecedents_form.as_p }}
+
+        <button type="submit" name="action" value="enregistrer_modif" class="btn btn-bleu">Enregistrer les modifications</button>
+    </form>
+</div>
+{% endblock %}
