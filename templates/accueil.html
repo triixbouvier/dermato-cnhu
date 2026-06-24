@@ -38,6 +38,19 @@
     <a href="{% url 'rechercher_patient' %}" class="btn btn-vert" style="margin-left: 10px;">🔍 Rechercher un patient</a>
 </div>
 
+{% if rdv_a_venir %}
+<div class="card">
+    <h3>📅 Rendez-vous programmés</h3>
+    {% for consultation in rdv_a_venir %}
+    <p style="margin-bottom: 10px;">
+        <strong>{{ consultation.patient.prenom }} {{ consultation.patient.nom }}</strong>
+        — {{ consultation.prochain_rdv|date:"d/m/Y à H:i" }}
+        <span class="meta">({{ consultation.patient.id_patient }})</span>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% if analyses_en_attente %}
 <div class="card">
     <h3>Analyses en attente de résultat</h3>
