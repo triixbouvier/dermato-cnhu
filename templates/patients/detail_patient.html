@@ -48,13 +48,20 @@
     {% if patient.consultations.all %}
         {% for consultation in patient.consultations.all %}
         <a href="{% url 'detail_consultation' consultation.id %}" class="consultation-item">
-            <span class="meta">{{ consultation.date_consultation|date:"d/m/Y H:i" }}</span> — {{ consultation.motif|truncatechars:60 }}
+            <span class="meta">{{ consultation.date_consultation|date:"d/m/Y H:i" }}</span>
+            — {{ consultation.motif|truncatechars:50 }}
+            <span style="color: var(--texte-clair); font-size: 12.5px; margin-left: 8px;">
+                · Dr {{ consultation.medecin_principal }}
+                {% if consultation.autres_medecins %}, {{ consultation.autres_medecins }}{% endif %}
+            </span>
         </a>
         {% endfor %}
     {% else %}
         <p style="color: var(--texte-clair);">Aucune consultation enregistrée.</p>
     {% endif %}
+    {% if request.user.role == 'MEDECIN' %}
     <a href="{% url 'nouvelle_consultation' patient.id_patient %}" class="btn btn-vert" style="margin-top: 10px;">Nouvelle consultation</a>
+    {% endif %}
 </div>
 
 <a href="{% url 'rechercher_patient' %}" class="btn btn-bleu">Retour</a>
