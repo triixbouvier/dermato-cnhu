@@ -19,8 +19,14 @@
     </div>
 </div>
 
+{% if rdv_rate %}
+<div class="notif-card">
+    <p>⚠️ <strong>Rendez-vous manqué :</strong> Vous aviez un rendez-vous prévu le {{ rdv_rate|date:"d/m/Y à H:i" }} qui n'a pas eu lieu.</p>
+</div>
+{% endif %}
+
 {% with dernier_rdv=dossier.consultations.first %}
-{% if dernier_rdv.prochain_rdv %}
+{% if dernier_rdv.prochain_rdv and not rdv_rate %}
 <div class="card" style="border-left: 3px solid var(--teal);">
     <p><strong>📅 Prochain rendez-vous :</strong> {{ dernier_rdv.prochain_rdv|date:"d/m/Y à H:i" }}</p>
 </div>

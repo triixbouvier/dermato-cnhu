@@ -9,8 +9,21 @@ from .forms import ConsultationForm, OrdonnanceForm, RendezVousForm
 
 @role_requis('MEDECIN')
 def nouvelle_consultation(request, id_patient):
+    from django.utils import timezone
     patient = get_object_or_404(Patients, id_patient=id_patient)
     a_deja_consulte = patient.consultations.exists()
+
+    # Vérifier si un RDV a été raté
+    rdv_rate = None
+    derniere_consultation = patient.consultations.first()
+    if derniere_consultation and derniere_consultation.prochain_rdv:
+        rdv = derniere_consultation.prochain_rdv
+        if rdv < timezone.now():
+            consultation_apres = patient.consultations.filter(
+                date_consultation__gt=rdv
+            ).exists()
+            if not consultation_apres:
+                rdv_rate = rdv
 
     if request.method == 'POST':
         form = ConsultationForm(request.POST)
@@ -33,9 +46,9 @@ def nouvelle_consultation(request, id_patient):
             form.fields.pop('evolution_suivi', None)
 
     return render(request, 'consultations/nouvelle_consultation.html', {
-        'form': form, 'antecedents_form': antecedents_form, 'patient': patient
+        'form': form, 'antecedents_form': antecedents_form,
+        'patient': patient, 'rdv_rate': rdv_rate,
     })
-
 
 @role_requis('MEDECIN')
 def apercu_consultation(request):

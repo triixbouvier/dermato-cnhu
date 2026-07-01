@@ -49,14 +49,33 @@ def medecin(request):
 
 @role_requis('PATIENT')
 def patient(request):
+    from django.utils import timezone
     dossier = request.user.patient
     analyses_en_attente = []
+    rdv_rate = None
+
     if dossier:
         from analyses.models import AnalyseLabo
         analyses_en_attente = AnalyseLabo.objects.filter(
             consultation__patient=dossier, statut='ATTENTE'
         )
-    return render(request, 'patient.html', {'dossier': dossier, 'analyses_en_attente': analyses_en_attente})
+        # Vérifier si un RDV a été raté
+        derniere_consultation = dossier.consultations.first()
+        if derniere_consultation and derniere_consultation.prochain_rdv:
+            rdv = derniere_consultation.prochain_rdv
+            if rdv < timezone.now():
+                # Vérifier s'il y a eu une consultation après ce RDV
+                consultation_apres = dossier.consultations.filter(
+                    date_consultation__gt=rdv
+                ).exists()
+                if not consultation_apres:
+                    rdv_rate = rdv
+
+    return render(request, 'patient.html', {
+        'dossier': dossier,
+        'analyses_en_attente': analyses_en_attente,
+        'rdv_rate': rdv_rate,
+    })
 
 def deconnexion(request):
     logout(request)

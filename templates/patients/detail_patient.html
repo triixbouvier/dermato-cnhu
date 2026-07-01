@@ -20,13 +20,15 @@
     </div>
 </div>
 
-{% with dernier_rdv=patient.consultations.first %}
-{% if dernier_rdv.prochain_rdv %}
+{% if rdv_rate %}
+<div class="notif-card">
+    <p>⚠️ <strong>RDV manqué :</strong> Ce patient était programmé le {{ rdv_rate|date:"d/m/Y à H:i" }} et n'est pas venu.</p>
+</div>
+{% elif patient.consultations.first.prochain_rdv %}
 <div class="card" style="border-left: 3px solid var(--teal);">
-    <p><strong>📅 Prochain rendez-vous :</strong> {{ dernier_rdv.prochain_rdv|date:"d/m/Y à H:i" }}</p>
+    <p><strong>📅 Prochain rendez-vous :</strong> {{ patient.consultations.first.prochain_rdv|date:"d/m/Y à H:i" }}</p>
 </div>
 {% endif %}
-{% endwith %}
 
 {% if patient.antecedents_medicaux or patient.antecedents_chirurgicaux or patient.antecedents_gynecologiques %}
 <div class="card">
@@ -51,7 +53,7 @@
             <span class="meta">{{ consultation.date_consultation|date:"d/m/Y H:i" }}</span>
             — {{ consultation.motif|truncatechars:50 }}
             <span style="color: var(--texte-clair); font-size: 12.5px; margin-left: 8px;">
-                · Dr {{ consultation.medecin_principal }}
+                · {{ consultation.medecin_principal }}
                 {% if consultation.autres_medecins %}, {{ consultation.autres_medecins }}{% endif %}
             </span>
         </a>

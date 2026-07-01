@@ -46,5 +46,21 @@ def rechercher_patient(request):
 
 @role_requis('ACCUEIL', 'MEDECIN')
 def detail_patient(request, id_patient):
+    from django.utils import timezone
     patient = get_object_or_404(Patients, id_patient=id_patient)
-    return render(request, 'patients/detail_patient.html', {'patient': patient})
+
+    rdv_rate = None
+    derniere_consultation = patient.consultations.first()
+    if derniere_consultation and derniere_consultation.prochain_rdv:
+        rdv = derniere_consultation.prochain_rdv
+        if rdv < timezone.now():
+            consultation_apres = patient.consultations.filter(
+                date_consultation__gt=rdv
+            ).exists()
+            if not consultation_apres:
+                rdv_rate = rdv
+
+    return render(request, 'patients/detail_patient.html', {
+        'patient': patient,
+        'rdv_rate': rdv_rate,
+    })

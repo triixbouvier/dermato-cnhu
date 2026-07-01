@@ -5,6 +5,12 @@
     <h2 style="margin-bottom: 6px;">Nouvelle consultation</h2>
     <p class="meta" style="margin-bottom: 20px;">{{ patient.prenom }} {{ patient.nom }} — {{ patient.id_patient }}</p>
 
+    {% if rdv_rate %}
+    <div class="notif-card" style="margin-bottom: 20px;">
+        <p>⚠️ <strong>RDV manqué :</strong> Ce patient était programmé le {{ rdv_rate|date:"d/m/Y à H:i" }} et n'est pas venu.</p>
+    </div>
+    {% endif %}
+
     <form method="post">
         {% csrf_token %}
 
