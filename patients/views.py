@@ -20,8 +20,10 @@ def creer_patient(request):
 
 @role_requis('ACCUEIL', 'MEDECIN')
 def rechercher_patient(request):
-    patients = []
+    from django.core.paginator import Paginator
     query = request.GET.get('q', '')
+    page_number = request.GET.get('page', 1)
+
     if query:
         patients = Patients.objects.filter(
             nom__icontains=query
@@ -30,8 +32,17 @@ def rechercher_patient(request):
         ) | Patients.objects.filter(
             id_patient__icontains=query
         )
-    return render(request, 'patients/rechercher_patient.html', {'patients': patients, 'query': query})
+    else:
+        patients = Patients.objects.all().order_by('nom')
 
+    paginator = Paginator(patients, 10)
+    page = paginator.get_page(page_number)
+
+    return render(request, 'patients/rechercher_patient.html', {
+        'patients': page,
+        'query': query,
+        'paginator': paginator,
+    })
 
 @role_requis('ACCUEIL', 'MEDECIN')
 def detail_patient(request, id_patient):

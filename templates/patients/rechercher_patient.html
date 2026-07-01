@@ -2,43 +2,71 @@
 
 {% block contenu %}
 <div class="card">
-    <h2 style="color: var(--bleu); margin-bottom: 20px;">Rechercher un patient</h2>
+    <h2 style="margin-bottom: 16px;">Patients</h2>
     <form method="get">
         <div style="display: flex; gap: 10px;">
-            <input type="text" name="q" value="{{ query }}" placeholder="Nom, prénom ou ID patient..." style="flex: 1;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Rechercher par nom, prénom ou ID..." style="flex: 1;">
             <button type="submit" class="btn btn-bleu">Rechercher</button>
+            {% if query %}
+            <a href="{% url 'rechercher_patient' %}" class="btn" style="background: var(--bordure); color: var(--texte);">Réinitialiser</a>
+            {% endif %}
         </div>
     </form>
 </div>
 
-{% if query %}
 <div class="card">
     {% if patients %}
-    <table style="width: 100%; border-collapse: collapse;">
+    <table>
         <thead>
-            <tr style="background: var(--gris-clair);">
-                <th style="padding: 10px; text-align: left;">ID</th>
-                <th style="padding: 10px; text-align: left;">Nom complet</th>
-                <th style="padding: 10px; text-align: left;">Téléphone</th>
-                <th style="padding: 10px; text-align: left;">Actions</th>
+            <tr>
+                <th>ID</th>
+                <th>Nom complet</th>
+                <th>Téléphone</th>
+                <th>Médecin principal</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             {% for patient in patients %}
-            <tr style="border-bottom: 1px solid var(--gris);">
-                <td style="padding: 10px;">{{ patient.id_patient }}</td>
-                <td style="padding: 10px;">{{ patient.prenom }} {{ patient.nom }}</td>
-                <td style="padding: 10px;">{{ patient.telephone }}</td>
-                <td style="padding: 10px;">
-                    <a href="{% url 'detail_patient' patient.id_patient %}" class="btn btn-bleu" style="padding: 5px 10px; font-size: 12px;">Voir</a>
+            <tr>
+                <td><span class="badge-id">{{ patient.id_patient }}</span></td>
+                <td>{{ patient.prenom }} {{ patient.nom }}</td>
+                <td>{{ patient.telephone }}</td>
+                <td>
+                    {% with derniere=patient.consultations.first %}
+                        {% if derniere %}
+                            {{ derniere.medecin_principal }}
+                        {% else %}
+                            <span style="color: var(--texte-clair);">—</span>
+                        {% endif %}
+                    {% endwith %}
+                </td>
+                <td>
+                    <a href="{% url 'detail_patient' patient.id_patient %}" class="btn btn-bleu" style="padding: 6px 14px; font-size: 12.5px;">Voir</a>
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    {% if patients.paginator.num_pages > 1 %}
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 20px;">
+        {% if patients.has_previous %}
+        <a href="?q={{ query }}&page={{ patients.previous_page_number }}" class="btn" style="background: var(--bordure); color: var(--texte); padding: 8px 16px;">← Précédent</a>
+        {% endif %}
+
+        <span style="color: var(--texte-clair); font-size: 13.5px;">
+            Page {{ patients.number }} sur {{ patients.paginator.num_pages }}
+        </span>
+
+        {% if patients.has_next %}
+        <a href="?q={{ query }}&page={{ patients.next_page_number }}" class="btn btn-bleu" style="padding: 8px 16px;">Suivant →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
     {% else %}
-    <p style="color: var(--texte-clair);">Aucun patient trouvé pour "{{ query }}".</p>
+    <p style="color: var(--texte-clair);">Aucun patient trouvé.</p>
     {% endif %}
 </div>
-{% endif %}
 {% endblock %}
