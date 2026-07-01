@@ -9,13 +9,53 @@
         {% csrf_token %}
 
         <h3 style="font-size: 15px; margin: 20px 0 10px;">Consultation</h3>
-        {{ form.as_p }}
+        {% for field in form %}
+        <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.field.required == False %}
+                <label style="font-size: 11.5px; font-weight: 400; text-transform: none; color: var(--texte-clair); display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox" class="case-vide" data-cible="id_{{ field.html_name }}" style="width: auto; margin: 0;">
+                    Laisser ce champ vide
+                </label>
+                {% endif %}
+            </div>
+            {{ field }}
+        </div>
+        {% endfor %}
 
         <h3 style="font-size: 15px; margin: 20px 0 10px;">Antécédents du patient</h3>
-        {{ antecedents_form.as_p }}
+        {% for field in antecedents_form %}
+        <div style="margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <label style="font-size: 11.5px; font-weight: 400; text-transform: none; color: var(--texte-clair); display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox" class="case-vide" data-cible="id_{{ field.html_name }}" style="width: auto; margin: 0;">
+                    Laisser ce champ vide
+                </label>
+            </div>
+            {{ field }}
+        </div>
+        {% endfor %}
 
         <button type="submit" class="btn btn-bleu">Enregistrer</button>
         <a href="{% url 'detail_patient' patient.id_patient %}" class="btn" style="margin-left: 10px; background: var(--bordure); color: var(--texte);">Annuler</a>
     </form>
 </div>
+
+<script>
+document.querySelectorAll('.case-vide').forEach(function(checkbox) {
+    checkbox.addEventListener('change', function() {
+        const champ = document.getElementById(this.dataset.cible);
+        if (this.checked) {
+            champ.value = '';
+            champ.disabled = true;
+            champ.style.opacity = '0.5';
+        } else {
+            champ.disabled = false;
+            champ.style.opacity = '1';
+        }
+    });
+});
+</script>
 {% endblock %}
