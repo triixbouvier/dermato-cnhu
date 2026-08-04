@@ -1,0 +1,1 @@
+web: gunicorn dermato_cnhu.wsgi
