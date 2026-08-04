@@ -1,1 +1,1 @@
-web: gunicorn dermato_cnhu.wsgi
+web: python manage.py collectstatic --noinput && gunicorn dermato_cnhu.wsgi
